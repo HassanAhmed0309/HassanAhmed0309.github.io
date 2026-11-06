@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hassan Ahmed | Unity Game Developer</title>
+<meta name="description" content="Hassan Ahmed, Unity Game Developer in Lahore. Android games with 1M+ downloads, HTML5 WebGL games on seven web portals, and Meta Quest VR.">
+<meta name="theme-color" content="#07080D">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://hassanahmed0309.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hassanahmed0309.github.io/">
+<meta property="og:title" content="Hassan Ahmed | Unity Game Developer">
+<meta property="og:description" content="Hassan Ahmed, Unity Game Developer in Lahore. Android games with 1M+ downloads, HTML5 WebGL games on seven web portals, and Meta Quest VR.">
+<meta property="og:image" content="https://hassanahmed0309.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C8BFF'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23050814'%3EHA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hassan Ahmed","jobTitle":"Unity Game Developer","url":"https://hassanahmed0309.github.io/","email":"mailto:haxanahmed2002@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"sameAs":["https://github.com/HassanAhmed0309","https://www.linkedin.com/in/hassan-ahmed-b332b3232","https://hassanahmed0309.itch.io"],"knowsAbout":["Unity","C#","Android","WebGL","HTML5 games","Meta Quest","VR","Multiplayer"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Onest:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark stage with a particle "build target" that morphs per section and anchors to each section's empty .stage slot.
+   Dark-only by design: the particle scene is additive light on near-black. */
+:root{
+  --bg:#07080D; --surface:#0E1018; --surface-2:#141724;
+  --line:rgba(226,231,255,.09); --line-strong:rgba(226,231,255,.18);
+  --text:#E8EAF4; --muted:#9499AE; --dim:#666B80;
+  --accent:#5C8BFF; --accent-2:#FFB547; --accent-ink:#050814;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --r-card:20px; --r-inner:14px;
+  --section-y:clamp(88px,14vh,160px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{width:100%;max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
+@media (min-width:1400px){.container{padding-left:56px;padding-right:56px}}
+
+/* background layers */
+.webgl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 55% 40%,transparent 40%,rgba(4,5,9,.78) 100%)}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,footer{position:relative;z-index:2}
+.stage{pointer-events:none;min-height:320px;position:relative}
+.drag-hint{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);display:none;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.drag-hint::before{content:"";width:14px;height:14px;border:1px solid var(--dim);border-radius:50%;border-left-color:transparent}
+@media (pointer:fine){.drag-hint{display:inline-flex}}
+
+/* type */
+.display{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3rem,8vw,7.8rem);line-height:.86;letter-spacing:-.005em;text-wrap:balance}
+.soft{color:rgba(232,234,244,.3)}
+.accent{color:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.mono{font-family:var(--mono)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 6px 0 22px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .2s var(--ease),background-color .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;transition:transform .4s var(--ease)}
+.btn:hover .ic{transform:rotate(-45deg)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary .ic{background:rgba(5,8,20,.14)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--text);background:rgba(14,16,24,.5);backdrop-filter:blur(8px)}
+.btn-ghost .ic{background:var(--surface-2)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{height:42px;padding-left:18px;font-size:14px}
+.btn-sm .ic{width:30px;height:30px}
+.btn[aria-disabled="true"]{background:var(--surface-2);color:var(--muted);pointer-events:none}
+
+/* nav */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.02em}
+.nav-links{position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(14,16,24,.62);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav-links a{position:relative;z-index:1;padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted);transition:color .25s}
+.nav-links a.on{color:var(--accent-ink)}
+.nav-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--accent);transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:0}
+.nav-progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:transparent}
+.nav-progress span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent)}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* hero */
+.hero{min-height:min(860px,100svh);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:24px;padding-top:140px;padding-bottom:72px}
+.hero>*{min-width:0}
+.hero-title{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4rem,11.5vw,12rem);line-height:.8;letter-spacing:-.01em;margin:22px 0 28px}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.04em}
+.hero-title .line>span{display:inline-block}
+.hero-title .line:nth-child(2)>span{color:var(--accent)}
+.hero-sub{font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:var(--text)}
+.hero-sub b{font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero-meta b{display:block;color:var(--text);font-weight:500;font-size:13px;margin-top:4px;letter-spacing:.02em;text-transform:none;font-family:var(--body)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DD68C;box-shadow:0 0 0 4px rgba(61,214,140,.18)}
+.stage-hero{height:min(560px,60vh);align-self:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:110px}.stage-hero{order:-1;height:260px;min-height:0}}
+
+/* sections */
+section{padding-block:var(--section-y)}
+
+/* about + build targets */
+.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.about-grid>*{min-width:0}
+.statement{font-family:var(--display);font-weight:600;text-transform:none;font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:.005em;max-width:24ch}
+.statement em{font-style:normal;color:var(--accent)}
+.bs{margin-top:40px;background:rgba(14,16,24,.78);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;backdrop-filter:blur(10px)}
+.bs-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bs-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.bs-bar span{margin-left:8px}
+.bs-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+.targets{padding:8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.targets button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--muted);transition:background .2s,color .2s}
+.targets button:hover{background:var(--surface-2);color:var(--text)}
+.targets button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.targets .n{font-family:var(--mono);font-size:11.5px;opacity:.8}
+.bs-detail{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.bs-detail h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.bs-detail .k{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14.5px}
+.kv dt{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;padding-top:3px}
+.kv dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.stat-v{font-family:var(--display);font-weight:900;font-size:clamp(44px,5vw,64px);line-height:.9;font-variant-numeric:tabular-nums}
+.stat-v small{font-size:.5em;color:var(--accent);margin-left:2px}
+.stat-l{color:var(--muted);font-size:14px;margin-top:8px;max-width:26ch}
+.stage-about{height:520px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.stage-about{display:none}}
+@media (max-width:560px){.bs-body{grid-template-columns:1fr}.targets{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.bs-detail{min-height:0}.stats{grid-template-columns:1fr;gap:20px}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--muted)}
+
+/* work rail */
+.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:32px;align-items:end;margin-bottom:48px}
+.work-head>*{min-width:0}
+.lede{color:var(--muted);font-size:17px;max-width:44ch}
+.hint{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing}
+.rail-track{display:flex;gap:20px;width:max-content;padding:8px max(16px,4vw)}
+.project{width:min(380px,80vw);flex:none}
+.card{position:relative;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--line-strong)}
+.cover{position:relative;aspect-ratio:16/10;max-width:100%;border-radius:var(--r-inner);overflow:hidden;background:var(--surface-2)}
+.cover svg{width:100%;height:100%;transition:transform .8s var(--ease)}
+.card:hover .cover svg{transform:scale(1.05)}
+.cover .tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(7,8,13,.72);color:var(--text);letter-spacing:.04em;backdrop-filter:blur(6px)}
+.body{padding:18px 10px 10px;display:flex;flex-direction:column;gap:12px;flex:1}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.head h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;letter-spacing:.01em}
+.kind{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+.body p{color:var(--muted);font-size:15px}
+.body .chips{margin-top:auto;padding-top:4px}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.plinks a{color:var(--text);transition:color .2s}.plinks a:hover{color:var(--accent)}
+.ported{margin-top:28px;display:grid;grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.ported>*{background:rgba(14,16,24,.85);padding:20px 22px;min-width:0}
+.ported h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.05}
+.ported .lbl{font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;display:block}
+.ported a.p{display:flex;flex-direction:column;gap:6px;transition:background .25s}
+.ported a.p:hover{background:var(--surface-2)}
+.ported a.p b{font-weight:600;font-size:16px}
+.ported a.p span{color:var(--muted);font-size:13.5px}
+.ported a.p i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:auto}
+@media (max-width:860px){.ported{grid-template-columns:1fr}}
+.stage-work{height:280px;min-height:0;margin-bottom:28px}
+.work{position:relative}
+@media (max-width:860px){.work-head{grid-template-columns:1fr}.stage-work{display:none}}
+
+/* play grid */
+.play-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center;margin-bottom:48px}
+.play-head>*{min-width:0}
+.stage-play{height:340px}
+.play-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.game{grid-column:span 6}
+.game:nth-child(1){grid-column:span 7}.game:nth-child(2){grid-column:span 5}
+.game:nth-child(3){grid-column:span 5}.game:nth-child(4){grid-column:span 7}
+.game .cover{aspect-ratio:16/9}
+.game .body{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.game .info{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 260px}
+.metric{display:inline-flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--accent-2)}
+@media (max-width:860px){.play-head{grid-template-columns:1fr}.stage-play{display:none}.game,.game:nth-child(n){grid-column:span 12}}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px}
+.skills-grid>*{min-width:0}
+.caps{margin-top:48px;border-top:1px solid var(--line)}
+.cap{display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:20px;padding-block:24px;border-bottom:1px solid var(--line);align-items:start;transition:padding .4s var(--ease)}
+.cap:hover{padding-left:10px}
+.cap-num{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:6px}
+.cap h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1;margin-bottom:8px}
+.cap p{color:var(--muted);font-size:15.5px;max-width:58ch}
+.cap svg{width:20px;height:20px;color:var(--dim);margin-top:6px;transition:transform .4s var(--ease),color .3s}
+.cap:hover svg{transform:translateX(6px);color:var(--accent)}
+.stage-skills{position:sticky;top:20vh;height:420px}
+.marquee{margin-top:80px;border-block:1px solid var(--line);overflow:hidden;padding-block:22px}
+.marquee-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee ul{display:flex;gap:44px;padding-right:44px}
+.marquee li{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,40px);line-height:1;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee li::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:860px){.skills-grid{grid-template-columns:1fr}.stage-skills{display:none}}
+
+/* experience */
+.xp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px}
+.xp-grid>*{min-width:0}
+.xp-sticky{position:sticky;top:120px}
+.stage-xp{height:360px;margin-top:24px}
+.xp-list{position:relative;padding-left:32px}
+.xp-line{position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+.xp-line span{display:block;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+.xp{position:relative;padding-bottom:48px}
+.xp::before{content:"";position:absolute;left:-36px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+.xp.now::before{background:var(--accent)}
+.xp-date{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.xp h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,3vw,36px);line-height:1;margin:10px 0 6px}
+.xp-co{color:var(--text);font-weight:500}
+.xp-co span{color:var(--dim);font-weight:400;margin-left:8px}
+.xp ul.pts{margin:14px 0 16px;display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:15.5px}
+.xp ul.pts li{position:relative;padding-left:18px}
+.xp ul.pts li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--accent)}
+@media (max-width:860px){.xp-grid{grid-template-columns:1fr;gap:32px}.xp-sticky{position:static}.stage-xp{display:none}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.contact-grid>*{min-width:0}
+.contact-title{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3.4rem,9vw,8.4rem);line-height:.84;margin:22px 0 36px}
+.email{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:620px;padding:22px 24px;border:1px solid var(--line-strong);border-radius:var(--r-card);background:rgba(14,16,24,.6);text-align:left;transition:border-color .25s}
+.email:hover{border-color:var(--accent)}
+.email-a{font-size:clamp(17px,2.2vw,26px);font-weight:500;overflow-wrap:anywhere;min-width:0}
+.email-s{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;flex:none}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{color:var(--dim);font-size:14px;margin-top:24px;max-width:56ch}
+.stage-contact{height:440px}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}.stage-contact{display:none}}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font-size:14px}
+footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* motion (from visible resting state) */
+@media (prefers-reduced-motion:no-preference){
+  .hero-title .line>span{animation:up 1s var(--ease) both}
+  .hero-title .line:nth-child(2)>span{animation-delay:.08s}
+  .hero .eyebrow,.hero-sub,.hero-actions,.hero-meta{animation:fadeUp .9s var(--ease) both;animation-delay:.25s}
+  @keyframes up{from{transform:translateY(60%)}to{transform:none}}
+  @keyframes fadeUp{from{transform:translateY(16px)}to{transform:none}}
+  .bs-detail.swap{animation:sw .4s var(--ease) both}
+  @keyframes sw{from{opacity:.3;transform:translateX(8px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<canvas class="webgl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Hassan Ahmed, back to top"><span class="brand-mark">HA</span><span>Hassan</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <span class="nav-ind" aria-hidden="true"></span>
+    <a href="#work" data-l="work">Work</a>
+    <a href="#play" data-l="play">Play</a>
+    <a href="#skills" data-l="skills">Skills</a>
+    <a href="#experience" data-l="experience">Experience</a>
+    <a href="#contact" data-l="contact">Contact</a>
+  </nav>
+  <div style="display:flex;gap:8px"><a class="btn btn-ghost btn-sm" href="./Hassan_Ahmed_Resume.pdf" download>Resume <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="btn btn-primary btn-sm" href="#contact">Hire me <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+  </div>
+  <span class="nav-progress" aria-hidden="true"><span></span></span>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="container hero" data-s="0">
+  <div>
+    <p class="eyebrow">Unity Game Developer · Mobile, WebGL, XR</p>
+    <h1 class="hero-title" aria-label="Hassan Ahmed"><span class="line"><span>Hassan</span></span><span class="line"><span>Ahmed</span></span></h1>
+    <p class="hero-sub">I build Unity games for <b>phones, browsers and headsets</b>, from tycoon core loops to the SDK code that ships one build to seven portals.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#play">Play my games <span class="ic"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7-4.5z"/></svg></span></a>
+      <a class="btn btn-ghost" href="#work">View work <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+    </div>
+    <div class="hero-meta">
+      <div>Now<b>TapFire Games</b></div>
+      <div>Based in<b>Lahore, PK · UTC+5</b></div>
+      <div>Status<b class="live">Open to roles</b></div>
+      <div>Code<b><a href="https://github.com/HassanAhmed0309" target="_blank" rel="noopener" style="border-bottom:1px solid var(--accent)">GitHub ↗</a></b></div>
+    </div>
+  </div>
+  <div class="stage stage-hero" data-stage="0" aria-hidden="true"><span class="drag-hint">Drag to rotate</span></div>
+</section>
+
+<!-- ABOUT / BUILD TARGETS -->
+<section id="about" data-s="1">
+  <div class="container about-grid">
+    <div class="stage stage-about" data-stage="1" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow">Build settings</p>
+      <p class="statement" style="margin-top:20px">Every platform hands you a budget. <em>Megabytes</em> on the web, <em>frame time</em> in a headset, <em>latency</em> in multiplayer. My work is meeting them in Unity and C#.</p>
+
+      <div class="bs" aria-label="Platforms I have shipped to">
+        <div class="bs-bar"><i></i><i></i><i></i><span>Build Settings · Hassan.unity</span></div>
+        <div class="bs-body">
+          <div class="targets" role="tablist" aria-label="Platforms">
+            <button role="tab" id="t-web" aria-selected="true" data-k="web"><span>WebGL portals</span><span class="n">×7</span></button>
+            <button role="tab" id="t-and" aria-selected="false" data-k="and"><span>Android</span><span class="n">.aab</span></button>
+            <button role="tab" id="t-xr" aria-selected="false" data-k="xr"><span>XR headsets</span><span class="n">×3</span></button>
+            <button role="tab" id="t-mp" aria-selected="false" data-k="mp"><span>Multiplayer</span><span class="n">net</span></button>
+            <button role="tab" id="t-sim" aria-selected="false" data-k="sim"><span>VR training</span><span class="n">×5</span></button>
+            <button role="tab" id="t-next" aria-selected="false" data-k="next"><span>Next target</span><span class="n">C++</span></button>
+          </div>
+          <div class="bs-detail" id="detail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><p class="stat-v" data-count="1">1<small>M+</small></p><p class="stat-l">downloads on My Perfect Farm 2, a live title I ship features for</p></div>
+        <div><p class="stat-v" data-count="48">48<small>%</small></p><p class="stat-l">smaller WebGL build on Idle Airport Tycoon (20 MB to 10.5 MB)</p></div>
+        <div><p class="stat-v">7:30</p><p class="stat-l">average playtime in Idle Airport Tycoon's Poki playtest</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK RAIL -->
+<section class="work" id="work" data-s="2">
+  <div class="container work-head">
+    <h2 class="display">Selected <span class="soft">work</span></h2>
+    <div>
+      <div class="stage stage-work" data-stage="2" aria-hidden="true"></div>
+      <p class="lede">Systems, studio titles and side projects across web, mobile, VR/MR and multiplayer.</p>
+      <p class="hint"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3"/></svg>Drag to explore · hover to pause</p>
+    </div>
+  </div>
+  <div class="rail" id="rail"><div class="rail-track" id="track"></div></div>
+</section>
+
+<!-- PLAY -->
+<section id="play" data-s="3">
+  <div class="container play-head">
+    <div>
+      <h2 class="display">Play it <span class="soft">in the browser</span></h2>
+      <p class="lede" style="margin-top:24px">HTML5 games built in Unity for web portals. No install, they load in a tab.</p>
+    </div>
+    <div class="stage stage-play" data-stage="3" aria-hidden="true"></div>
+  </div>
+  <div class="container play-grid" id="games"></div>
+  <div class="container">
+    <div class="ported">
+      <div><span class="lbl">Also playable</span><h3>Ported to seven portals from one codebase</h3></div>
+      <a class="p" href="https://www.crazygames.com/game/my-perfect-farm" target="_blank" rel="noopener"><b>My Perfect Farm</b><span>Desktop and mobile browser, portrait and landscape</span><i>CrazyGames ↗</i></a>
+      <a class="p" href="https://www.crazygames.com/game/my-theme-park-hka" target="_blank" rel="noopener"><b>My Perfect Theme Park</b><span>Desktop and mobile browser, portrait and landscape</span><i>CrazyGames ↗</i></a>
+      <a class="p" href="https://www.youtube.com/playables/Ugkxfad8MHjt4Y339Aho7JZwh3XmQvur_ExJ" target="_blank" rel="noopener"><b>My Perfect Farm: Idle Tycoon</b><span>Playable inside YouTube</span><i>YouTube Playables ↗</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" data-s="4">
+  <div class="container skills-grid">
+    <div>
+      <h2 class="display">What I bring <span class="soft">to a team</span></h2>
+      <ol class="caps" id="caps"></ol>
+    </div>
+    <div class="stage stage-skills" data-stage="4" aria-hidden="true"></div>
+  </div>
+  <div class="marquee" aria-label="Tech stack"><div class="marquee-track" id="mq"></div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" data-s="5">
+  <div class="container xp-grid">
+    <div><div class="xp-sticky">
+      <h2 class="display">Five studios <span class="soft">since 2021</span></h2>
+      <div class="stage stage-xp" data-stage="5" aria-hidden="true"></div>
+    </div></div>
+    <div class="xp-list" id="xpList">
+      <div class="xp-line" aria-hidden="true"><span></span></div>
+      <article class="xp now">
+        <p class="xp-date">Apr 2026 – Present</p>
+        <h3>Unity Game Developer</h3>
+        <p class="xp-co">TapFire Games <span>Mobile &amp; WebGL · Lahore</span></p>
+        <ul class="pts">
+          <li>Ship features for live Google Play titles My Perfect Farm 2 (1M+ downloads, 4.2 rating) and My Fun Park (100K+), with AdMob, IAP and .aab release builds.</li>
+          <li>Fix production crashes from Firebase Crashlytics and Gradle issues in the Android build pipeline.</li>
+          <li>Ported the studio's farm and theme park tycoons to seven web portals from one codebase, in portrait and landscape.</li>
+          <li>Developed Idle Airport Tycoon: 7:30 average playtime in Poki playtests, build cut 48% (20 MB to 10.5 MB).</li>
+          <li>Designed the SDK abstraction layer and wrote .jslib bridges, fixing IL2CPP callbacks, ad lifecycle audio and localization.</li>
+        </ul>
+        <ul class="chips"><li>Android</li><li>AdMob</li><li>Crashlytics</li><li>WebGL</li><li>.jslib</li></ul>
+      </article>
+      <article class="xp">
+        <p class="xp-date">Jul 2024 – Apr 2026</p>
+        <h3>Unity VR Developer</h3>
+        <p class="xp-co">QureXR (Suave Solutions) <span>Lahore</span></p>
+        <ul class="pts">
+          <li>Made the QUREVR app up to 50% faster (72+ FPS) through cleanup and profiling.</li>
+          <li>Built native Meta Quest 3 plugins to trigger built-in recording and handle the proximity sensor.</li>
+          <li>Engineered 24/7 multi-user sessions on Unity and AWS under 40 ms latency across Quest 3, Digilens ARGO and Realwear Arc 3.</li>
+          <li>Shipped an LLM-based E-Notebook, voice-command UI navigation and real-time AI support.</li>
+          <li>Took a mixed reality project end to end; documentation cut developer onboarding by 30%.</li>
+        </ul>
+        <ul class="chips"><li>Meta Quest 3</li><li>MR</li><li>AWS</li><li>Native plugins</li></ul>
+      </article>
+      <article class="xp">
+        <p class="xp-date">Sep 2023 – Jul 2024</p>
+        <h3>Unity Developer</h3>
+        <p class="xp-co">Rift Games <span>Lahore</span></p>
+        <ul class="pts">
+          <li>Designed and launched Rubber Factory: Tyre Tycoon on Google Play.</li>
+          <li>Built the core loop for Parking Tycoon: Valet Master, including auto-parking and ticketing.</li>
+          <li>Built a Mirror multiplayer puzzle game on Azure PlayFab for login, leaderboards and data.</li>
+          <li>Directed three Unity mobile titles over 10 months, growing MAU by 30%; debugging tools cut issue resolution time by 40%.</li>
+        </ul>
+        <ul class="chips"><li>Mirror</li><li>PlayFab</li><li>Android</li></ul>
+      </article>
+      <article class="xp">
+        <p class="xp-date">Jul 2023 – Sep 2023</p>
+        <h3>Technical Content Engineer</h3>
+        <p class="xp-co">Educative Axis <span>Lahore</span></p>
+        <ul class="pts"><li>Wrote 30+ technical Unity and VR articles, raising platform engagement 15%.</li><li>Docker workflows that halved environment setup and deployment time.</li></ul>
+      </article>
+      <article class="xp">
+        <p class="xp-date">Oct 2021 – Jan 2023</p>
+        <h3>Contract Unity Developer</h3>
+        <p class="xp-co">Chirp Technologies <span>Lahore</span></p>
+        <ul class="pts">
+          <li>5+ VR training simulations for Meta Quest 3 (first aid, CPR, chemical leakage), 100% client satisfaction.</li>
+          <li>Racing mechanics on Realistic Car Controller that lifted test session length 20%; AI racers for a 2.5D runner.</li>
+          <li>Ads and monetization pipelines that raised early revenue 15%.</li>
+        </ul>
+        <ul class="chips"><li>VR</li><li>RCC</li><li>Ads</li></ul>
+      </article>
+      <article class="xp" style="padding-bottom:0">
+        <p class="xp-date">Aug 2019 – Jun 2023</p>
+        <h3>BS Computer Science</h3>
+        <p class="xp-co">Information Technology University <span>Lahore</span></p>
+        <ul class="pts"><li>Research Assistant at the ITU Virtual Reality Lab, building accessible Google Cardboard VR.</li><li>Teaching Assistant for the Virtual Reality course, mentoring 50+ students.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" data-s="6">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow">Open to remote roles and relocation</p>
+      <h2 class="contact-title">Add me to your <span class="accent">build targets.</span></h2>
+      <button class="email" type="button" id="copy">
+        <span class="email-a" id="em">haxanahmed2002@gmail.com</span>
+        <span class="email-s" aria-live="polite"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg><span id="copyL">Copy</span></span>
+      </button>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="./Hassan_Ahmed_Resume.pdf" download>Download CV <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/hassan-ahmed-b332b3232" target="_blank" rel="noopener">LinkedIn <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+        <a class="btn btn-ghost" href="https://github.com/HassanAhmed0309" target="_blank" rel="noopener">GitHub <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+        <a class="btn btn-ghost" href="https://hassanahmed0309.itch.io" target="_blank" rel="noopener">itch.io <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+      </div>
+      <p class="note"><a href="mailto:haxanahmed2002@gmail.com" style="color:var(--accent)">Email me directly</a> · Lahore, Pakistan (UTC+5) · +92 309 8970391 · English, Urdu, Punjabi, Japanese.</p>
+    </div>
+    <div class="stage stage-contact" data-stage="6" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container"><span>© 2026 Hassan Ahmed</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+/* ---------- content ---------- */
+const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+/* cover art: small SVG scenes, one per project, until real thumbnails arrive */
+const ART={
+ sdk:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0D1530"/><g fill="none" stroke="#5C8BFF" stroke-width="1.5"><rect x="128" y="80" width="64" height="40" rx="6" fill="#5C8BFF"/>${[30,65,100,135,170].map(y=>`<path d="M192 100 C230 100 230 ${y} 262 ${y}"/><rect x="262" y="${y-9}" width="44" height="18" rx="4" fill="#141C3A"/>`).join('')}${[60,100,140].map(y=>`<path d="M58 ${y} C96 ${y} 96 100 128 100"/><rect x="14" y="${y-9}" width="44" height="18" rx="4" fill="#141C3A"/>`).join('')}</g><text x="160" y="105" fill="#050814" font-family="monospace" font-size="11" text-anchor="middle">IPlatform</text></svg>`,
+ xr:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gx" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#2A1F5C"/><stop offset="1" stop-color="#0A0B18"/></radialGradient></defs><rect width="320" height="200" fill="url(#gx)"/><path d="M60 100 Q60 62 100 62 H220 Q260 62 260 100 Q260 140 220 140 H190 L172 120 H148 L130 140 H100 Q60 140 60 100Z" fill="#1A1838" stroke="#9C8BFF" stroke-width="2"/><circle cx="118" cy="100" r="22" fill="#0A0B18" stroke="#9C8BFF"/><circle cx="202" cy="100" r="22" fill="#0A0B18" stroke="#9C8BFF"/><circle cx="118" cy="100" r="8" fill="#9C8BFF" opacity=".6"/><circle cx="202" cy="100" r="8" fill="#9C8BFF" opacity=".6"/></svg>`,
+ sim:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0F1A17"/><g stroke="#3DD68C" stroke-opacity=".25">${Array.from({length:9},(_,i)=>`<path d="M${i*40} 200 L160 90"/>`).join('')}<path d="M0 150H320M0 125H320M0 108H320"/></g><path d="M150 70h20v20h20v20h-20v20h-20v-20h-20v-20h20z" fill="#3DD68C"/></svg>`,
+ mp:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1A1210"/><g stroke="#FFB547" stroke-opacity=".5" stroke-dasharray="3 5"><path d="M80 60 160 110 250 70M160 110 120 160M160 110 240 150"/></g>${[[80,60],[250,70],[120,160],[240,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#2A1C14" stroke="#FFB547"/>`).join('')}<circle cx="160" cy="110" r="22" fill="#FFB547"/></svg>`,
+ park:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1E1030"/><g transform="translate(200 105)" fill="none" stroke="#FF7AB6" stroke-width="2"><circle r="62"/><circle r="8" fill="#FF7AB6"/>${Array.from({length:10},(_,i)=>{const a=i*.628;return `<path d="M0 0L${(Math.cos(a)*62).toFixed(1)} ${(Math.sin(a)*62).toFixed(1)}"/><rect x="${(Math.cos(a)*62-7).toFixed(1)}" y="${(Math.sin(a)*62-5).toFixed(1)}" width="14" height="12" rx="3" fill="#FFB547" stroke="none"/>`}).join('')}<path d="M-30 95 0 0 30 95"/></g><path d="M0 170 Q60 70 120 150 T160 120" stroke="#5C8BFF" stroke-width="3" fill="none"/><rect y="180" width="320" height="20" fill="#140A20"/></svg>`,
+ tyre:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#16171C"/><rect y="140" width="320" height="16" fill="#2A2C34"/>${[40,110,180,250].map((x,i)=>`<g transform="translate(${x+(i%2)*6} 112)"><circle r="26" fill="#0B0C10" stroke="#3A3D48" stroke-width="6"/><circle r="10" fill="#9499AE"/></g>`).join('')}<path d="M0 60h320" stroke="#FFB547" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/></svg>`,
+ parking:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#151A22"/><g stroke="#E8EAF4" stroke-opacity=".7" stroke-width="2">${[0,1,2,3,4,5,6].map(i=>`<path d="M${30+i*44} 30v56M${30+i*44} 114v56"/>`).join('')}</g>${[[38,36,"#5C8BFF"],[126,36,"#E5484D"],[214,120,"#3DD68C"],[82,120,"#FFB547"]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="28" height="44" rx="7" fill="${c}"/>`).join('')}<circle cx="268" cy="62" r="18" fill="#5C8BFF"/><text x="268" y="68" font-family="sans-serif" font-weight="700" font-size="18" fill="#050814" text-anchor="middle">P</text></svg>`,
+ race:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1A0F12"/><path d="M110 200 150 60h20l40 140z" fill="#2A1C20"/><path d="M160 70v130" stroke="#FFB547" stroke-width="3" stroke-dasharray="14 12"/><g transform="translate(140 130)"><rect width="40" height="56" rx="10" fill="#E5484D"/><rect x="6" y="10" width="28" height="14" rx="3" fill="#1A0F12" opacity=".7"/></g>${[[30,40],[260,60],[60,120],[280,150]].map(([x,y])=>`<path d="M${x} ${y}h30" stroke="#E5484D" stroke-opacity=".4" stroke-width="2"/>`).join('')}</svg>`,
+ ludo:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#120F1C"/><g transform="translate(100 40)"><rect width="120" height="120" rx="8" fill="#1C1830"/><rect width="48" height="48" rx="6" fill="#E5484D"/><rect x="72" width="48" height="48" rx="6" fill="#3DD68C"/><rect y="72" width="48" height="48" rx="6" fill="#5C8BFF"/><rect x="72" y="72" width="48" height="48" rx="6" fill="#FFB547"/><path d="M60 48 72 60 60 72 48 60z" fill="#E8EAF4"/></g></svg>`,
+ phys:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0B1420"/><path d="M0 170H320" stroke="#4FC3F7" stroke-opacity=".4"/><rect x="70" y="120" width="50" height="50" fill="#13304A" stroke="#4FC3F7" transform="rotate(-8 95 145)"/><rect x="130" y="90" width="40" height="40" fill="#13304A" stroke="#4FC3F7" transform="rotate(14 150 110)"/><circle cx="215" cy="140" r="30" fill="#13304A" stroke="#4FC3F7"/><path d="M160 40 l0 30" stroke="#4FC3F7" stroke-dasharray="2 4"/><circle cx="160" cy="34" r="8" fill="#4FC3F7"/></svg>`,
+ town:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#15101C"/><circle cx="250" cy="50" r="22" fill="#F2E7C9" opacity=".85"/><path d="M0 200V140h30v-30h30v30h20V95l25-25 25 25v105zM150 200v-70h40v-20h30v20h30v-30h70v100z" fill="#0A0810"/>${[[40,125],[100,110],[200,145],[280,135]].map(([x,y])=>`<rect x="${x}" y="${y}" width="6" height="8" fill="#FFB547"/>`).join('')}</svg>`,
+ drowned:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A22"/><stop offset="1" stop-color="#03070A"/></linearGradient></defs><rect width="320" height="200" fill="url(#gd)"/><path d="M110 20h100v180H110z" fill="#0E2430" stroke="#2D6B7A"/>${[40,70,100].map(y=>`<path d="M118 ${y}h84" stroke="#2D6B7A" stroke-opacity=".6"/>`).join('')}<path d="M0 120 Q40 112 80 120 T160 120 T240 120 T320 120V200H0z" fill="#1F5E6E" opacity=".55"/><circle cx="160" cy="88" r="5" fill="#FFB547"/></svg>`,
+ android:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0F1712"/><rect x="128" y="22" width="64" height="156" rx="12" fill="#18241C" stroke="#3DD68C" stroke-width="1.5"/><rect x="136" y="36" width="48" height="110" rx="4" fill="#0F1712"/><rect x="142" y="120" width="36" height="12" rx="6" fill="#3DD68C"/>${[0,1,2].map(i=>`<rect x="142" y="${48+i*22}" width="36" height="14" rx="3" fill="#3DD68C" opacity="${.2+i*.15}"/>`).join('')}</svg>`
+};
+const WORK=[
+ {t:"My Perfect Farm 2",k:"Idle farming",a:"android",tag:"TapFire · 1M+ downloads",d:"Live Google Play title (4.2 rating). I ship new features, AdMob ads and IAP, .aab release builds, and fixes for Crashlytics crashes and Gradle issues.",c:["Android","AdMob","IAP","Crashlytics"],l:[["Google Play","https://play.google.com/store/apps/details?id=com.tapfire.myperfectfarm.simulation.games"]]},
+ {t:"My Fun Park: Idle Tycoon",k:"Idle tycoon",a:"park",tag:"TapFire · 100K+ downloads",d:"Live Google Play tycoon. New features, ads and in-app purchase setup, and release builds.",c:["Android","AdMob","IAP"],l:[["Google Play","https://play.google.com/store/apps/details?id=com.tapfire.funpark.tycoon"]]},
+ {t:"Multi-portal SDK layer",k:"Systems",a:"sdk",tag:"TapFire Games",d:"One Unity WebGL codebase for seven web portals. IPlatformSdk, IAdService, ISaveService and IIapService standardise ads, purchases and cloud saves.",c:["C#",".jslib","IL2CPP","UniTask"]},
+ {t:"QUREVR & mixed reality",k:"VR / MR",a:"xr",tag:"QureXR",d:"Up to 50% faster (72+ FPS). Multi-user sessions on AWS under 40 ms, native Quest 3 plugins, an LLM E-Notebook and voice UI.",c:["Quest 3","Digilens","Realwear","AWS"],l:[["Meta Store","https://www.meta.com/en-gb/experiences/qure-vr/7265582553540576/"]]},
+ {t:"Rubber Factory: Tyre Tycoon",k:"Casual tycoon",a:"tyre",tag:"Rift Games",d:"Designed and launched on Google Play. I built its tycoon core loop around mobile touch controls.",c:["Unity","Android","Tycoon"]},
+ {t:"Parking Tycoon: Valet Master",k:"Casual tycoon",a:"parking",tag:"Rift Games",d:"Mobile-first core loop with car auto-parking and ticketing systems, paced for short casual sessions.",c:["Unity","Android","Core loop"]},
+ {t:"Multiplayer puzzle",k:"Online",a:"mp",tag:"Rift Games",d:"A Mirror multiplayer puzzle game with Microsoft Azure PlayFab for login, leaderboards and data storage.",c:["Mirror","PlayFab","Leaderboards"]},
+ {t:"XR Ultra Physics Sandbox",k:"VR sandbox",a:"phys",tag:"Meta Quest",d:"70+ weapons and 100+ AI bots that spawn without lag. Emerald AI and Easy Build System wired into HurricaneVR with custom scripts.",c:["HurricaneVR","Emerald AI","VR"],l:[["Meta Store","https://www.meta.com/experiences/xr-ultra-physics-sandbox-2-battle-mayhem/7913321042105151/"]]},
+ {t:"Town of Secrets",k:"Game jam",a:"town",tag:"GitHub Game Jam",d:"A detective mystery built in 3 days by a team of five. I guided project flow and supported design and development.",c:["Unity","Jam","Team of 5"],l:[["Play on itch.io","https://hassanahmed0309.itch.io/town-of-secrets"]]},
+ {t:"VR safety training",k:"VR",a:"sim",tag:"Chirp Technologies",d:"5+ Meta Quest 3 simulations for first aid, CPR and factory chemical leakage, all with full client satisfaction.",c:["Meta Quest 3","Simulation"]},
+ {t:"3D racing & 2.5D runner",k:"Mobile",a:"race",tag:"Chirp Technologies",d:"Core mechanics on Realistic Car Controller that lifted test session length 20%, plus AI racers for a 2.5D runner.",c:["RCC","AI","Ads"]},
+ {t:"Drowned: Last Floor",k:"In production",a:"drowned",tag:"Team project",d:"Third-person survival game in Unity URP with a small team. GDD v0.1 done, concept art underway.",c:["URP","3D","Survival"]}
+];
+
+const GART={
+ glg:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0A0D1F"/><g fill="#141A36">${[0,1,2,3].map(i=>`<rect x="${40+i*150}" y="30" width="110" height="80" rx="8"/><rect x="${40+i*150}" y="250" width="110" height="80" rx="8"/>`).join('')}</g><rect x="0" y="130" width="640" height="100" fill="#11152B"/><path d="M0 180H640" stroke="#FFB547" stroke-width="3" stroke-dasharray="22 18"/>${[[90,150,"#5C8BFF"],[200,192,"#E5484D"],[330,150,"#FFB547"],[470,192,"#3DD68C"],[560,150,"#9C8BFF"]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="60" height="26" rx="7" fill="${c}"/><rect x="${x+38}" y="${y+5}" width="14" height="16" rx="3" fill="#0A0D1F" opacity=".35"/>`).join('')}<g transform="translate(560 40)"><rect width="34" height="86" rx="10" fill="#05060F" stroke="#2A3160"/><circle cx="17" cy="20" r="9" fill="#3A1418"/><circle cx="17" cy="43" r="9" fill="#3A2A10"/><circle cx="17" cy="66" r="9" fill="#3DD68C"/><circle cx="17" cy="66" r="18" fill="#3DD68C" opacity=".18"/></g></svg>`,
+ airport:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4A8A"/><stop offset="1" stop-color="#8DC2F2"/></linearGradient></defs><rect width="640" height="360" fill="url(#ga)"/><rect y="250" width="640" height="110" fill="#2D3A4A"/><path d="M0 300H640" stroke="#F4F6FA" stroke-width="4" stroke-dasharray="40 26"/><rect x="40" y="190" width="200" height="60" rx="4" fill="#E8EEF6"/><rect x="40" y="190" width="200" height="14" fill="#5C8BFF"/>${[0,1,2,3,4,5].map(i=>`<rect x="${54+i*30}" y="214" width="20" height="26" rx="2" fill="#8DC2F2"/>`).join('')}<rect x="250" y="150" width="20" height="100" fill="#E8EEF6"/><rect x="238" y="132" width="44" height="22" rx="4" fill="#24364E"/><g transform="translate(420 120) rotate(-14)"><path d="M0 22 L150 14 Q172 14 172 22 Q172 30 150 30 L0 22Z" fill="#F4F6FA"/><path d="M70 20 L40 -18 L58 -18 L104 18Z M70 26 L44 62 L62 62 L104 26Z" fill="#E1E7F0"/><path d="M8 22 L-4 2 L10 2 L26 20Z" fill="#FFB547"/></g></svg>`,
+ untangle:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#122016"/><g fill="none" stroke-linecap="round" stroke-width="14"><path d="M60 300 C160 40 280 340 380 120 S560 60 600 200" stroke="#3DD68C"/><path d="M40 90 C200 120 240 300 400 260 S560 120 610 70" stroke="#A3E06B"/><path d="M120 340 C140 200 320 60 470 180 S520 330 600 320" stroke="#2FA864"/></g>${[[160,150],[380,120],[400,260],[470,180]].map(([x,y])=>`<path d="M${x} ${y} q16 -20 30 -4 q-16 20 -30 4z" fill="#C9F27A"/>`).join('')}<circle cx="600" cy="200" r="10" fill="#FF7AB6"/><circle cx="610" cy="70" r="10" fill="#FFB547"/></svg>`,
+ shuttle:`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#2A1240"/>${Array.from({length:40},(_,i)=>`<rect x="${(i*97)%640}" y="${(i*53)%240}" width="8" height="14" rx="2" fill="${["#FFB547","#FF7AB6","#5C8BFF","#3DD68C"][i%4]}" transform="rotate(${i*37} ${(i*97)%640} ${(i*53)%240})" opacity=".85"/>`).join('')}<rect y="290" width="640" height="70" fill="#1A0B28"/><g transform="translate(170 170)"><rect width="300" height="120" rx="26" fill="#FFB547"/><rect x="20" y="20" width="200" height="44" rx="10" fill="#2A1240" opacity=".8"/><rect x="236" y="20" width="44" height="80" rx="8" fill="#2A1240" opacity=".8"/>${[0,1,2,3].map(i=>`<circle cx="${42+i*46}" cy="42" r="12" fill="${["#FF7AB6","#5C8BFF","#3DD68C","#E8EAF4"][i]}"/>`).join('')}<circle cx="60" cy="122" r="24" fill="#120820"/><circle cx="240" cy="122" r="24" fill="#120820"/><circle cx="60" cy="122" r="9" fill="#9499AE"/><circle cx="240" cy="122" r="9" fill="#9499AE"/></g></svg>`
+};
+/* url: paste the live portal link for each game; null shows "Link coming soon" */
+const GAMES=[
+ {t:"Green Light Gridlock",k:"Traffic puzzle",a:"glg",d:"Tap cars to clear a jammed intersection before it locks up, styled in a Night Shift interface.",m:"Submitted to Poki",url:null,c:["Unity","WebGL","Puzzle"]},
+ {t:"Idle Airport Tycoon",k:"Idle tycoon",a:"airport",d:"Grow a small airfield into a busy airport. I tuned the idle loop and cut the WebGL build by 48%.",m:"7:30 avg playtime · Poki playtest",url:null,c:["Unity","WebGL","Tycoon"]},
+ {t:"Untangle",k:"Vine puzzle",a:"untangle",d:"Tap vines away in the right order to untangle the board without knotting it.",m:"In development",url:null,c:["Unity","WebGL","Puzzle"]},
+ {t:"Party Shuttle!",k:"Casual",a:"shuttle",d:"A colourful HTML5 game built for web portals.",m:"",url:null,c:["Unity","WebGL"]}
+];
+const CAPS=[
+ ["Casual & tycoon gameplay","Idle and tycoon core loops, mobile touch controls and portrait/landscape UI, tuned for session length."],
+ ["Android & live ops","Google Play releases as .aab, AdMob, IAP, Firebase Crashlytics crash fixes and Gradle pipeline repair."],
+ ["Web & multi-platform","Unity WebGL on seven portals, .jslib bridges, an SDK abstraction layer, and build-size cuts for faster loads."],
+ ["Multiplayer & backend","Mirror and Azure PlayFab for login, leaderboards and data, plus real-time AWS sessions under 40 ms."],
+ ["XR & performance","Meta Quest 3, Digilens ARGO and Realwear Arc 3, native plugins, HurricaneVR, and profiling to 72+ FPS."],
+ ["Architecture & tools","UniTask, Reflex DI, Addressables and IL2CPP, custom debug tools, Docker, and AI coding tools daily."]
+];
+const STACK=["Unity","C#","C++","Android","Google Play","AdMob","Firebase","Crashlytics","Gradle","WebGL","JavaScript","PlayFab","Mirror","AWS","Meta Quest 3","HurricaneVR","UniTask","Addressables","Reflex","DOTween","Docker","Git"];
+const TARGETS={
+ web:{k:"Target 01 · Browser",h:"WebGL on seven portals",kv:[["Studio","TapFire Games"],["Budget","Download size, load time, session length"],["Shipped","Idle Airport Tycoon, farm and theme park ports"],["Result","−48% build · 7:30 avg playtime"]]},
+ and:{k:"Target 02 · Pocket",h:"Android on Google Play",kv:[["Studios","TapFire Games, Rift Games"],["Budget","Crash rate, device spread, store rules"],["Shipped","My Perfect Farm 2, My Fun Park, Tyre Tycoon"],["Result","1M+ downloads · +30% MAU at Rift"]]},
+ xr:{k:"Target 03 · Head-mounted",h:"Quest 3, ARGO, Arc 3",kv:[["Studio","QureXR"],["Budget","Frame time on mobile GPUs"],["Shipped","QUREVR, MR app, native Quest plugins"],["Result","Up to 50% faster · 72+ FPS"]]},
+ mp:{k:"Target 04 · Many players",h:"Real-time multiplayer",kv:[["Where","QureXR, Rift Games"],["Budget","Latency and state sync"],["Shipped","AWS multi-user MR, Mirror + PlayFab puzzle"],["Result","< 40 ms latency, 24/7"]]},
+ sim:{k:"Target 05 · Training floor",h:"VR safety training",kv:[["Studio","Chirp Technologies"],["Budget","Clarity for first-time VR users"],["Shipped","5+ sims: first aid, CPR, chemical leakage"],["Result","100% client satisfaction"]]},
+ next:{k:"Target 06 · In progress",h:"C++, Unreal & playables",kv:[["Learning","Unreal Engine 5, C++"],["Also","Cocos Creator for playable ads"],["Why","Wider engine range for studio work"]]}
+};
+
+/* render */
+const chips=a=>`<ul class="chips">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const card=w=>`<article class="project"><div class="card" data-tilt><div class="cover">${ART[w.a]}<span class="tag">${w.tag}</span></div><div class="body"><div class="head"><h3>${w.t}</h3><span class="kind">${w.k}</span></div><p>${w.d}</p>${chips(w.c)}${w.l?`<div class="plinks">${w.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}</div></div></article>`;
+const track=document.getElementById('track');
+track.innerHTML=WORK.map(card).join('')+WORK.map(card).join('').replaceAll('<article class="project">','<article class="project" aria-hidden="true">').replaceAll('<a href=','<a tabindex="-1" href=');
+
+document.getElementById('games').innerHTML=GAMES.map(g=>`<article class="game"><div class="card" data-tilt><div class="cover">${GART[g.a]}<span class="tag">HTML5</span></div><div class="body"><div class="info"><div class="head"><h3>${g.t}</h3><span class="kind">${g.k}</span></div><p>${g.d}</p>${g.m?`<span class="metric">● ${g.m}</span>`:''}</div>${g.url?`<a class="btn btn-primary btn-sm" href="${g.url}" target="_blank" rel="noopener">Play now <span class="ic"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7-4.5z"/></svg></span></a>`:`<span class="btn btn-sm" aria-disabled="true" style="padding-right:18px">Link coming soon</span>`}</div></div></article>`).join('');
+
+document.getElementById('caps').innerHTML=CAPS.map(([h,p],i)=>`<li class="cap"><span class="cap-num">0${i+1}</span><div><h3>${h}</h3><p>${p}</p></div>${ARROW}</li>`).join('');
+const ul=`<ul>${STACK.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+document.getElementById('mq').innerHTML=ul+ul.replace('<ul>','<ul aria-hidden="true">');
+
+/* build settings tabs */
+const det=document.getElementById('detail');
+function showT(k,anim){const t=TARGETS[k];det.innerHTML=`<span class="k">${t.k}</span><h3>${t.h}</h3><dl class="kv">${t.kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;det.setAttribute('aria-labelledby','t-'+k);if(anim){det.classList.remove('swap');void det.offsetWidth;det.classList.add('swap')}}
+const tabs=[...document.querySelectorAll('.targets button')];
+tabs.forEach((b,i)=>{b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));showT(b.dataset.k,true)};
+ b.onkeydown=e=>{if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const n=tabs[(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()}}});
+showT('web',false);
+
+/* copy email */
+document.getElementById('copy').onclick=async()=>{const L=document.getElementById('copyL');try{await navigator.clipboard.writeText(document.getElementById('em').textContent);L.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const s=getSelection();s.removeAllRanges();s.addRange(r);L.textContent='Selected'}setTimeout(()=>L.textContent='Copy',1800)};
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+
+/* rail: auto-scroll, drag, pause on hover */
+(()=>{const r=document.getElementById('rail');let paused=false,down=false,sx=0,sl=0,acc=0;
+ r.addEventListener('mouseenter',()=>paused=true);r.addEventListener('mouseleave',()=>{paused=false;down=false;r.classList.remove('drag')});
+ r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=r.scrollLeft;r.classList.add('drag')});
+ window.addEventListener('pointerup',()=>{down=false;r.classList.remove('drag')});
+ r.addEventListener('pointermove',e=>{if(down)r.scrollLeft=sl-(e.clientX-sx)});
+ r.addEventListener('touchstart',()=>paused=true,{passive:true});r.addEventListener('touchend',()=>setTimeout(()=>paused=false,2500));
+ function loop(){const half=track.scrollWidth/2;if(!paused&&!reduced){acc+=.5;if(acc>=1){r.scrollLeft+=Math.floor(acc);acc-=Math.floor(acc)}}if(r.scrollLeft>=half)r.scrollLeft-=half;requestAnimationFrame(loop)}loop()})();
+
+/* tilt */
+if(fine&&!reduced)document.querySelectorAll('[data-tilt]').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* nav indicator, progress, xp line, counters */
+const links=[...document.querySelectorAll('.nav-links a')],ind=document.querySelector('.nav-ind'),prog=document.querySelector('.nav-progress span');
+const xpList=document.getElementById('xpList'),xpLine=xpList.querySelector('.xp-line');
+const secs=[...document.querySelectorAll('section[data-s]')];
+let activeS=0;
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+ let best=0,bd=1e9;secs.forEach((s,i)=>{const b=s.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-innerHeight/2);if(b.top<innerHeight*.6&&b.bottom>innerHeight*.4&&d<bd){bd=d;best=i}});activeS=best;
+ const id=secs[best].id;let hit=null;links.forEach(a=>{const on=a.dataset.l===id;a.classList.toggle('on',on);if(on)hit=a});
+ if(hit){ind.style.opacity=1;ind.style.width=hit.offsetWidth+'px';ind.style.transform=`translateX(${hit.offsetLeft}px)`}else ind.style.opacity=0;
+ const b=xpList.getBoundingClientRect();xpLine.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.6-b.top)/b.height)))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+if(!reduced){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,dec=+(el.dataset.dec||0),sm=el.querySelector('small').outerHTML,t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/1200),v=end*(1-Math.pow(1-p,3));el.innerHTML=v.toFixed(dec)+sm;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+ document.querySelectorAll('[data-count]').forEach(el=>io.observe(el))}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Particle scene: one point cloud morphs between seven build-target shapes, each anchored to a section's .stage slot. */
+(()=>{if(!window.THREE)return;
+const canvas=document.querySelector('.webgl');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){return}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=innerWidth<700?4200:7000;
+let s=7;const R=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
+const g=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const fill=(fn)=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=fn(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a};
+const onBox=(w,h,d)=>{const f=R()*(w*h+h*d+w*d)*2;let x=(R()-.5)*w,y=(R()-.5)*h,z=(R()-.5)*d;const A=w*h,B=h*d;
+ if(f<2*A)z=(f<A?.5:-.5)*d;else if(f<2*A+2*B)x=(f<2*A+B?.5:-.5)*w;else y=(R()<.5?.5:-.5)*h;return[x,y,z]};
+// 0 cube: Unity's default cube with heavy edges
+const cube=fill(i=>{if(R()<.45){const e=Math.floor(R()*12),t=R()-.5,a=e%4,ax=Math.floor(e/4),s1=a&1?.5:-.5,s2=a&2?.5:-.5;const p=ax===0?[t,s1,s2]:ax===1?[s1,t,s2]:[s1,s2,t];return p.map(v=>v*1.25+g()*.008)}return onBox(1.25,1.25,1.25)});
+// 1 headset
+const headset=fill(i=>{const r=R();if(r<.55){const p=onBox(1.7,.85,.6);return[p[0],p[1],p[2]+.15]}if(r<.8){const L=R()<.5?-.42:.42,a=R()*6.283,rr=.24+g()*.01;return[L+Math.cos(a)*rr,Math.sin(a)*rr,.46]}const a=Math.PI*(.15+R()*.7)+Math.PI,rad=.95;return[Math.cos(a)*rad*.95,g()*.03+.05,Math.sin(a)*rad*-.9-.2]});
+// 2 phone
+const phone=fill(i=>{if(R()<.6)return onBox(.78,1.6,.1);const gx=Math.floor(R()*4),gy=Math.floor(R()*7);return[-.27+gx*.18+(R()-.5)*.12,-.62+gy*.19+(R()-.5)*.12,.06]});
+// 3 browser window
+const browser=fill(i=>{const r=R();if(r<.3){const t=R(),side=Math.floor(R()*4);const W=2,H=1.3;return side===0?[(t-.5)*W,H/2,0]:side===1?[(t-.5)*W,-H/2,0]:side===2?[W/2,(t-.5)*H,0]:[-W/2,(t-.5)*H,0]}if(r<.42)return[(R()-.5)*2,.52+R()*.13,0];if(r<.47){const k=Math.floor(R()*3),a=R()*6.283,q=Math.sqrt(R())*.035;return[-.9+k*.09+Math.cos(a)*q,.585+Math.sin(a)*q,.01]}const cx=Math.floor(R()*3),cy=Math.floor(R()*2);return[-.62+cx*.62+(R()-.5)*.5,.17-cy*.48+(R()-.5)*.36,(R()-.5)*.04]});
+// 4 torus knot
+const knot=fill(i=>{const t=R()*Math.PI*2,p=2,q=3,r=.55+.25*Math.cos(q*t);const c=[r*Math.cos(p*t),r*Math.sin(p*t),.25*Math.sin(q*t)];const a=R()*6.283,tube=.09+g()*.01;return[c[0]+Math.cos(a)*tube*Math.cos(p*t),c[1]+Math.cos(a)*tube*Math.sin(p*t),c[2]+Math.sin(a)*tube].map(v=>v*1.25)});
+// 5 timeline helix
+const helix=fill(i=>{const t=R(),y=(t-.5)*2.2,a=t*Math.PI*6+(R()<.5?0:Math.PI);if(R()<.12){const k=Math.floor(t*10)/10,yy=(k-.5)*2.2,aa=k*Math.PI*6,u=R()*2-1;return[Math.cos(aa)*.4*u,yy,Math.sin(aa)*.4*u]}return[Math.cos(a)*.4+g()*.015,y,Math.sin(a)*.4+g()*.015]});
+// 6 globe network
+const globe=fill(i=>{const r=R();if(r<.6){const lat=(Math.floor(R()*9)/8-.5)*Math.PI,lon=R()*6.283;return R()<.5?[Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)]:(()=>{const L=Math.floor(R()*12)/12*6.283,a=R()*6.283;return[Math.cos(a)*Math.cos(L),Math.sin(a),Math.cos(a)*Math.sin(L)]})()}const u=R()*2-1,a=R()*6.283,q=Math.sqrt(1-u*u);return[q*Math.cos(a),u,q*Math.sin(a)].map(v=>v*(1+g()*.02))});
+const SH=[cube,headset,phone,browser,knot,helix,globe];
+const COL=[[.36,.55,1],[.61,.55,1],[.24,.84,.55],[.36,.55,1],[1,.71,.28],[.36,.55,1],[.36,.55,1]];
+
+const geo=new THREE.BufferGeometry();const pos=new Float32Array(cube);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const seed=new Float32Array(N);for(let i=0;i<N;i++)seed[i]=R();geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));
+const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ uniforms:{uSize:{value:Math.min(devicePixelRatio,2)*(innerWidth<700?2.2:2.6)},uColor:{value:new THREE.Color(.36,.55,1)},uTime:{value:0}},
+ vertexShader:`attribute float seed;uniform float uSize;uniform float uTime;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float tw=.6+.4*sin(uTime*1.5+seed*40.);gl_PointSize=uSize*(.6+seed*.9)*(6./-mv.z);vA=tw*smoothstep(-9.,-3.,mv.z);}`,
+ fragmentShader:`uniform vec3 uColor;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);gl_FragColor=vec4(mix(uColor,vec3(1.),a*.35),a*vA*.85);}`});
+const pts=new THREE.Points(geo,mat);const scene=new THREE.Scene();scene.add(pts);
+const cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=6;
+const stages=[...document.querySelectorAll('[data-stage]')];
+function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+let from=0,to=0,mix=1,mx=0,my=0;const startPos=new Float32Array(cube);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* drag to rotate: grab the shape anywhere it isn't covered by a link, button or card */
+const drag={on:false,x:0,y:0,vx:0,vy:0,tx:0};const root=document.documentElement;
+const blocked=t=>t.closest&&t.closest('a,button,input,textarea,label,.rail,.card,.bs,.email,.nav,.ported,.caps,.xp-list,p,h1,h2,h3,dl,ul');
+function overShape(e){const wh=2*Math.tan(cam.fov*Math.PI/360)*cam.position.z,ww=wh*cam.aspect;const sx=(pts.position.x/ww+.5)*innerWidth,sy=(-pts.position.y/wh+.5)*innerHeight,r=Math.max(90,sc/wh*innerHeight*1.15);return Math.hypot(e.clientX-sx,e.clientY-sy)<r}
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||blocked(e.target)||!overShape(e))return;e.preventDefault();drag.on=true;drag.x=e.clientX;drag.y=e.clientY;root.style.cursor='grabbing';root.style.userSelect='none'});
+addEventListener('pointermove',e=>{if(drag.on){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.vy=dx*.009;drag.vx=dy*.009;pts.rotation.y+=drag.vy;drag.tx=Math.max(-1.3,Math.min(1.3,drag.tx+drag.vx));return}
+ if(e.pointerType==='mouse')root.style.cursor=(!blocked(e.target)&&overShape(e))?'grab':''},{passive:true});
+addEventListener('pointerup',()=>{if(!drag.on)return;drag.on=false;root.style.cursor='';root.style.userSelect='';drag.vy=Math.max(-.12,Math.min(.12,drag.lastVy||0))});
+addEventListener('pointermove',e=>{if(drag.on)drag.lastVy=drag.vy},{passive:true});
+function activeStage(){const secs=[...document.querySelectorAll('section[data-s]')];let best=0,bd=1e9;secs.forEach((s,i)=>{const b=s.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-innerHeight/2);if(d<bd){bd=d;best=i}});return best}
+const tgt=new THREE.Vector3(),col=new THREE.Color();let sc=1,clock=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-clock)/1000);clock=now;t+=dt;
+ const a=activeStage();if(a!==to){startPos.set(pos);from=to;to=a;mix=0}
+ if(mix<1){mix=Math.min(1,mix+dt*(reduced?10:.9));const e=mix<.5?4*mix*mix*mix:1-Math.pow(-2*mix+2,3)/2,T=SH[to];
+  for(let i=0;i<N;i++){const st=Math.min(1,Math.max(0,(e*1.4-seed[i]*.4))),k=i*3,f=Math.sin(st*Math.PI)*.35*(seed[i]-.5);
+   pos[k]=startPos[k]+(T[k]-startPos[k])*st+f;pos[k+1]=startPos[k+1]+(T[k+1]-startPos[k+1])*st+f*.6;pos[k+2]=startPos[k+2]+(T[k+2]-startPos[k+2])*st}
+  geo.attributes.position.needsUpdate=true}
+ // anchor to the active stage slot, or float behind content when the slot is hidden (phones)
+ const el=stages.find(s=>+s.dataset.stage===to),b=el&&el.getBoundingClientRect(),visible=b&&b.width>40&&b.height>40;
+ const worldH=2*Math.tan(cam.fov*Math.PI/360)*cam.position.z,worldW=worldH*cam.aspect;
+ if(visible){const cx=b.left+b.width/2,cy=b.top+b.height/2;tgt.set((cx/innerWidth-.5)*worldW,-(cy/innerHeight-.5)*worldH,0);sc+=(Math.min(b.width,b.height)/innerHeight*worldH*.42-sc)*.08}
+ else{tgt.set(innerWidth<860?0:worldW*.28,innerWidth<860?worldH*.18:0,-1.2);sc+=((innerWidth<860?.85:1.1)-sc)*.05}
+ pts.position.lerp(tgt,reduced?1:.08);pts.scale.setScalar(sc);
+ // auto-spin plus mouse drag with inertia
+ if(!drag.on){drag.vy*=Math.pow(.05,dt);drag.vx*=Math.pow(.05,dt)}
+ pts.rotation.y+=(reduced?0:dt*.18)+drag.vy;drag.tx=Math.max(-1.3,Math.min(1.3,drag.tx+drag.vx));
+ const rx=(reduced?.3:my*.4+.18)+drag.tx;pts.rotation.x+=(rx-pts.rotation.x)*(drag.on?.35:.06);
+ if(drag.on){drag.vx=0;drag.vy=0}
+ col.setRGB(...COL[to]);mat.uniforms.uColor.value.lerp(col,.04);mat.uniforms.uTime.value=t;
+ renderer.render(scene,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script>
+
+</body>
+</html>
